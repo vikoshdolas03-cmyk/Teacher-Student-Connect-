@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Student Connect | Maharashtra</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#071426;--panel:#10243d;--gold:#f4c76b;--cyan:#52d6d0;--white:#f4f7fb;--muted:#a9b8ca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at 80% 10%,#17476a 0,transparent 30%),linear-gradient(135deg,#06101f,#0c2340 60%,#071426);color:var(--white);min-height:100vh}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #ffffff20}
+.logo{font-size:20px;font-weight:800;color:var(--gold)}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:var(--white);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{padding:65px 7% 45px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:15px 0}
+h1 span{color:var(--gold)}
+p{color:var(--muted);line-height:1.7}
+.pill{display:inline-block;border:1px solid #52d6d077;color:var(--cyan);padding:8px 14px;border-radius:30px;font-size:13px}
+.hero-card,.panel,.feature{background:#ffffff0c;border:1px solid #ffffff20;border-radius:22px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 15px 45px #0003}
+.hero-card{transform:perspective(900px) rotateY(-5deg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff0b;border-radius:14px;padding:15px;text-align:center}
+.stat strong{display:block;color:var(--gold);font-size:23px}
+section{padding:35px 7%}
+.section-title{font-size:29px;margin:0 0 8px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.feature h3{color:var(--gold)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel h2{margin-top:0;color:var(--gold)}
+input,select{width:100%;padding:13px;margin:7px 0 13px;border-radius:10px;border:1px solid #ffffff30;background:#07182b;color:white;font-size:14px}
+select option{background:#10243d}
+label{font-size:13px;color:#d7e2ee}
+button{border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(110deg,#f4c76b,#e6a83d);color:#172235;font-weight:800;cursor:pointer;margin:5px 4px 5px 0}
+button.secondary{background:#1a4963;color:white;border:1px solid #52d6d077}
+button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}
+.notice{padding:12px;border-radius:10px;background:#ffffff0c;color:var(--muted);font-size:13px;margin:10px 0}
+.result{padding:16px;margin:10px 0;background:#ffffff0c;border:1px solid #ffffff20;border-radius:14px}
+.result h3{margin:0 0 6px;color:var(--gold)}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #ffffff20}
+#status{margin:12px 0;padding:12px;border-radius:10px;display:none;white-space:pre-wrap}
+#status.ok{display:block;background:#0b493e;color:#a8f4d9}
+#status.err{display:block;background:#59252b;color:#ffd0d0}
+@media(max-width:800px){.hero,.workspace{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding-top:40px}.hero-card{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ TEACHER STUDENT CONNECT</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#register">Registration</a>
+    <a href="#search">Find Teacher</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <span class="pill">MAHARASHTRA EDUCATION NETWORK</span>
+    <h1>शिक्षक आणि विद्यार्थी<br><span>एकाच व्यासपीठावर.</span></h1>
+    <p>महाराष्ट्रातील शिक्षक, विद्यार्थी, पालक आणि मार्गदर्शक यांना जोडणारे डिजिटल व्यासपीठ. योग्य विषय, योग्य शिक्षक आणि योग्य शिक्षणाची संधी शोधा.</p>
+    <a href="#register"><button>मोफत नोंदणी करा</button></a>
+    <a href="#search"><button class="secondary">शिक्षक शोधा</button></a>
+    <div class="stats">
+      <div class="stat"><strong>36</strong><small>जिल्हे</small></div>
+      <div class="stat"><strong>FREE</strong><small>नोंदणी</small></div>
+      <div class="stat"><strong>24×7</strong><small>प्रवेश</small></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h2 style="color:var(--gold)">तुमचा शिक्षण प्रवास इथून सुरू होतो!</h2>
+    <p>शिक्षकांसाठी स्वतःची शैक्षणिक प्रोफाइल तयार करण्याची संधी.</p>
+    <p>विद्यार्थ्यांसाठी विषय आणि माध्यमानुसार शिक्षक शोधण्याची सुविधा.</p>
+    <p>ऑनलाइन आणि ऑफलाइन शिक्षणासाठी एकत्रित नेटवर्क.</p>
+    <div class="notice">शिक्षक नोंदणी, विद्यार्थी नोंदणी आणि प्रोफाइल तयार करणे मोफत आहे.</div>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">आमच्या सुविधा</h2>
+  <p>शिक्षण क्षेत्रातील सर्व घटकांना जोडणारे व्यासपीठ.</p>
+  <div class="features">
+    <div class="feature"><h3>शिक्षकांसाठी</h3><p>स्वतःची प्रोफाइल, विषय, अनुभव आणि शिकवण्याचे माध्यम नोंदवा.</p></div>
+    <div class="feature"><h3>विद्यार्थ्यांसाठी</h3><p>इयत्ता, विषय, माध्यम आणि जिल्ह्यानुसार शिक्षक शोधा.</p></div>
+    <div class="feature"><h3>पालकांसाठी</h3><p>मुलांच्या शिक्षणासाठी योग्य शिक्षक शोधण्यास मदत.</p></div>
+  </div>
+</section>
+
+<section id="register">
+  <h2 class="section-title">नोंदणी / लॉगिन</h2>
+  <p>शिक्षक किंवा विद्यार्थी म्हणून मोफत खाते तयार करा.</p>
+  <div id="status"></div>
+  <div class="workspace">
+    <div class="panel">
+      <h2>नवीन नोंदणी</h2>
+      <label>तुमची भूमिका</label>
+      <select id="regRole">
+        <option value="teacher">शिक्षक</option>
+        <option value="student">विद्यार्थी</option>
+      </select>
+      <label>पूर्ण नाव</label>
+      <input id="regName" placeholder="तुमचे पूर्ण नाव">
+      <label>ई-मेल</label>
+      <input id="regEmail" type="email" placeholder="name@example.com">
+      <label>पासवर्ड</label>
+      <input id="regPassword" type="password" placeholder="किमान 8 अक्षरे">
+      <label>जिल्हा</label>
+      <select id="regDistrict">
+        <option value="">जिल्हा निवडा</option>
+        <option>अहिल्यानगर</option><option>अकोला</option><option>अमरावती</option>
+        <option>छत्रपती संभाजीनगर</option><option>बीड</option><option>भंडारा</option>
+        <option>बुलढाणा</option><option>चंद्रपूर</option><option>धुळे</option>
+        <option>गडचिरोली</option><option>गोंदिया</option><option>हिंगोली</option>
+        <option>जळगाव</option><option>जालना</option><option>कोल्हापूर</option>
+        <option>लातूर</option><option>मुंबई शहर</option><option>मुंबई उपनगर</option>
+        <option>नागपूर</option><option>नांदेड</option><option>नंदुरबार</option>
+        <option>नाशिक</option><option>धाराशिव</option><option>पालघर</option>
+        <option>परभणी</option><option>पुणे</option><option>रायगड</option>
+        <option>रत्नागिरी</option><option>सांगली</option><option>सातारा</option>
+        <option>सिंधुदुर्ग</option><option>सोलापूर</option><option>ठाणे</option>
+        <option>वर्धा</option><option>वाशिम</option><option>यवतमाळ</option>
+      </select>
+      <label>तालुका</label>
+      <input id="regTaluka" placeholder="तालुका">
+      <button class="full" onclick="registerUser()">मोफत नोंदणी करा</button>
+    </div>
+
+    <div class="panel">
+      <h2>लॉगिन</h2>
+      <label>ई-मेल</label>
+      <input id="loginEmail" type="email" placeholder="नोंदणीकृत ई-मेल">
+      <label>पासवर्ड</label>
+      <input id="loginPassword" type="password" placeholder="पासवर्ड">
+      <button class="full" onclick="loginUser()">लॉगिन करा</button>
+      <button class="secondary full" onclick="logoutUser()">लॉगआउट</button>
+      <div class="notice" id="accountInfo">लॉगिन केल्यानंतर तुमची प्रोफाइल येथे दिसेल.</div>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="hidden">
+  <h2 class="section-title">माझी प्रोफाइल</h2>
+  <div class="workspace">
+    <div class="panel hidden" id="teacherForm">
+      <h2>शिक्षक प्रोफाइल</h2>
+      <label>शिक्षक प्रकार</label>
+      <select id="tCategory">
+        <option value="School Teacher">शाळा शिक्षक</option>
+        <option value="College Faculty">महाविद्यालयीन प्राध्यापक</option>
+        <option value="Private Tutor">खासगी शिकवणी</option>
+        <option value="Competitive Exam">स्पर्धा परीक्षा मार्गदर्शक</option>
+        <option value="Online Tutor">ऑनलाइन शिक्षक</option>
+        <option value="Skill Trainer">कौशल्य प्रशिक्षक</option>
+        <option value="Other">इतर</option>
+      </select>
+      <label>शैक्षणिक पात्रता</label>
+      <input id="tQualification" placeholder="उदा. M.A., B.Ed.">
+      <label>विषय (स्वल्पविरामाने वेगळे करा)</label>
+      <input id="tSubjects" placeholder="उदा. English, History, Mathematics">
+      <label>इयत्ता / स्तर</label>
+      <input id="tClasses" placeholder="उदा. 5th, 10th, 12th, Graduation">
+      <label>शिक्षणाचे माध्यम</label>
+      <select id="tMedium">
+        <option value="Marathi">मराठी</option><option value="English">इंग्रजी</option>
+        <option value="Hindi">हिंदी</option><option value="Semi-English">सेमी इंग्रजी</option>
+        <option value="Other">इतर</option>
+      </select>
+      <label>शिकवण्याची पद्धत</label>
+      <select id="tMode">
+        <option value="Both">ऑनलाइन आणि ऑफलाइन</option>
+        <option value="Online">फक्त ऑनलाइन</option>
+        <option value="Offline">फक्त ऑफलाइन</option>
+      </select>
+      <label>अनुभव (वर्षे)</label>
+      <input id="tExperience" type="number" min="0" placeholder="उदा. 5">
+      <button class="full" onclick="saveTeacher()">शिक्षक प्रोफाइल सेव्ह करा</button>
+      <div class="notice">पडताळणी पूर्ण होईपर्यंत प्रोफाइल सार्वजनिक शोधात दिसणार नाही.</div>
+    </div>
+
+    <div class="panel hidden" id="studentForm">
+      <h2>विद्यार्थी प्रोफाइल</h2>
+      <label>पालक / संरक्षकाचे नाव (अल्पवयीन विद्यार्थ्यांसाठी)</label>
+      <input id="sGuardian" placeholder="पालकांचे नाव">
+      <label>पालकांचा मोबाइल (अल्पवयीन विद्यार्थ्यांसाठी)</label>
+      <input id="sGuardianMobile" type="tel" placeholder="मोबाइल क्रमांक">
+      <label>इयत्ता / शिक्षणाचा स्तर</label>
+      <input id="sClass" placeholder="उदा. 8th, 10th, Graduation">
+      <label>आवश्यक विषय</label>
+      <input id="sSubjects" placeholder="उदा. Maths, English">
+      <label>माध्यम</label>
+      <select id="sMedium">
+        <option value="Marathi">मराठी</option><option value="English">इंग्रजी</option>
+        <option value="Hindi">हिंदी</option><option value="Semi-English">सेमी इंग्रजी</option>
+      </select>
+      <label>शिक्षण पद्धत</label>
+      <select id="sMode">
+        <option value="Both">ऑनलाइन / ऑफलाइन दोन्ही</option>
+        <option value="Online">ऑनलाइन</option>
+        <option value="Offline">ऑफलाइन</option>
+      </select>
+      <label><input type="checkbox" id="sConsent" style="width:auto"> अल्पवयीन विद्यार्थ्यांसाठी पालकांची संमती घेतली आहे.</label>
+      <button class="full" onclick="saveStudent()">विद्यार्थी प्रोफाइल सेव्ह करा</button>
+      <div class="notice">अल्पवयीन विद्यार्थ्यांचे संपर्क तपशील सार्वजनिक दाखवले जाणार नाहीत.</div>
+    </div>
+  </div>
+</section>
+
+<section id="search">
+  <h2 class="section-title">शिक्षक शोधा</h2>
+  <p>विषय निवडा आणि उपलब्ध पडताळणी केलेले शिक्षक शोधा.</p>
+  <div class="panel">
+    <label>विषय</label>
+    <input id="searchSubject" placeholder="उदा. English, Mathematics">
+    <label>जिल्हा (ऐच्छिक)</label>
+    <input id="searchDistrict" placeholder="उदा. Nashik">
+    <label>शिक्षणाचे माध्यम (ऐच्छिक)</label>
+    <select id="searchMedium">
+      <option value="">सर्व माध्यमे</option>
+      <option value="Marathi">मराठी</option><option value="English">इंग्रजी</option>
+      <option value="Hindi">हिंदी</option><option value="Semi-English">सेमी इंग्रजी</option>
+    </select>
+    <button onclick="searchTeachers()">शिक्षक शोधा</button>
+    <div id="searchResults"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>TEACHER STUDENT CONNECT</strong>
+  <p>महाराष्ट्रातील शिक्षण क्षेत्राला जोडणारे व्यासपीठ.</p>
+  <small>नोंदणी मोफत आहे. शिक्षकांची माहिती पडताळणीच्या अधीन आहे.</small>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://kguzdzypidntnpmzqmwc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_W9xfrXkAKunTWhkJl9A1eQ";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentRole = null;
+
+function val(id){return document.getElementById(id).value.trim()}
+function arr(id){return val(id).split(",").map(x=>x.trim()).filter(Boolean)}
+function showMessage(msg,type="ok"){
+  const box=document.getElementById("status");
+  box.textContent=msg;
+  box.className=type;
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+async function registerUser(){
+  const role=val("regRole"),name=val("regName"),email=val("regEmail");
+  const password=val("regPassword"),district=val("regDistrict"),taluka=val("regTaluka");
+  if(!name||!email||!password||!district||!taluka)
+    return showMessage("कृपया सर्व आवश्यक माहिती भरा.","err");
+  if(password.length<8)
+    return showMessage("पासवर्ड किमान 8 अक्षरांचा असावा.","err");
+
+  const {data,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{role,full_name:name,district,taluka}}
+  });
+  if(error)return showMessage(error.message,"err");
+
+  if(data.session){
+    currentUser=data.user;
+    await loadProfile();
+    showMessage("नोंदणी यशस्वी! खाते तयार झाले आहे.");
+  }else{
+    showMessage("नोंदणी स्वीकारली आहे. ई-मेलवर आलेली पुष्टी लिंक उघडा. त्यानंतर लॉगिन करा.");
+  }
+}
+
+async function loginUser(){
+  const email=val("loginEmail"),password=val("loginPassword");
+  if(!email||!password)return showMessage("ई-मेल आणि पासवर्ड भरा.","err");
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)return showMessage(error.message,"err");
+  currentUser=data.user;
+  await loadProfile();
+  showMessage("लॉगिन यशस्वी.");
+}
+
+async function logoutUser(){
+  const {error}=await db.auth.signOut();
+  if(error)return showMessage(error.message,"err");
+  currentUser=null;
+  currentRole=null;
+  document.getElementById("profile").classList.add("hidden");
+  document.getElementById("accountInfo").textContent="तुम्ही लॉगआउट केले आहे.";
+  showMessage("लॉगआउट झाले.");
+}
+
+async function loadProfile(){
+  const {data,error}=await db.from("profiles")
+    .select("*").eq("id",currentUser.id).single();
+  if(error)return showMessage("प्रोफाइल मिळाली नाही: "+error.message,"err");
+
+  currentRole=data.role;
+  document.getElementById("profile").classList.remove("hidden");
+  document.getElementById("accountInfo").textContent=
+    "लॉगिन: "+data.full_name+" | भूमिका: "+data.role;
+
+  document.getElementById("teacherForm").classList.toggle("hidden",data.role!=="teacher");
+  document.getElementById("studentForm").classList.toggle("hidden",data.role!=="student");
+}
+
+async function saveTeacher(){
+  if(!currentUser||currentRole!=="teacher")
+    return showMessage("शिक्षक म्हणून लॉगिन करा.","err");
+
+  const qualification=val("tQualification");
+  const subjects=arr("tSubjects");
+  const classes=arr("tClasses");
+  if(!qualification||!subjects.length||!classes.length)
+    return showMessage("पात्रता, विषय आणि इयत्ता भरणे आवश्यक आहे.","err");
+
+  const record={
+    id:currentUser.id,
+    category:val("tCategory"),
+    qualification:qualification,
+    subjects:subjects,
+    class_levels:classes,
+    medium:[val("tMedium")],
+    teaching_mode:val("tMode"),
+    experience_years:Number(val("tExperience")||0)
+  };
+
+  const {error}=await db.from("teacher_profiles").upsert(record);
+  if(error)return showMessage("प्रोफाइल सेव्ह करताना त्रुटी: "+error.message,"err");
+  showMessage("शिक्षक प्रोफाइल सेव्ह झाले. पडताळणी झाल्यानंतर ते शोधात दिसू शकते.");
+}
+
+async function saveStudent(){
+  if(!currentUser||currentRole!=="student")
+    return showMessage("विद्यार्थी म्हणून लॉगिन करा.","err");
+
+  const classLevel=val("sClass");
+  const subjects=arr("sSubjects");
+  if(!classLevel||!subjects.length)
+    return showMessage("इयत्ता आणि विषय भरणे आवश्यक आहे.","err");
+
+  const record={
+    id:currentUser.id,
+    guardian_name:val("sGuardian")||null,
+    guardian_mobile:val("sGuardianMobile")||null,
+    class_level:classLevel,
+    subjects:subjects,
+    medium:val("sMedium"),
+    preferred_mode:val("sMode"),
+    parental_consent:document.getElementById("sConsent").checked
+  };
+
+  const {error}=await db.from("student_profiles").upsert(record);
+  if(error)return showMessage("प्रोफाइल सेव्ह करताना त्रुटी: "+error.message,"err");
+  showMessage("विद्यार्थी प्रोफाइल सेव्ह झाले.");
+}
+
+async function searchTeachers(){
+  const subject=val("searchSubject");
+  const district=val("searchDistrict");
+  const medium=val("searchMedium");
+  const output=document.getElementById("searchResults");
+
+  if(!subject)return showMessage("शोधण्यासाठी विषय लिहा.","err");
+
+  output.innerHTML='<div class="notice">शिक्षक शोधत आहोत...</div>';
+
+  let query=db.from("teacher_directory").select("*")
+    .contains("subjects",[subject]);
+
+  if(district)query=query.ilike("district","%"+district+"%");
+  if(medium)query=query.contains("medium",[medium]);
+
+  const {data,error}=await query.limit(30);
+
+  if(error){
+    output.innerHTML='<div class="notice">शोध पूर्ण झाला नाही: '+escapeHtml(error.message)+'</div>';
+    return;
+  }
+
+  if(!data||data.length===0){
+    output.innerHTML='<div class="notice">या निकषांनुसार पडताळणी केलेले शिक्षक सध्या उपलब्ध नाहीत.</div>';
+    return;
+  }
+
+  output.innerHTML=data.map(t=>`
+    <div class="result">
+      <h3>${escapeHtml(t.full_name||t.name||"शिक्षक")}</h3>
+      <p><b>जिल्हा:</b> ${escapeHtml(t.district||"-")}</p>
+      <p><b>तालुका:</b> ${escapeHtml(t.taluka||"-")}</p>
+      <p><b>पात्रता:</b> ${escapeHtml(t.qualification||"-")}</p>
+      <p><b>विषय:</b> ${escapeHtml(Array.isArray(t.subjects)?t.subjects.join(", "):"-")}</p>
+      <p><b>अनुभव:</b> ${escapeHtml(t.experience_years??"-")} वर्षे</p>
+      <p><b>शिक्षण पद्धत:</b> ${escapeHtml(t.teaching_mode||"-")}</p>
+      <span class="pill">पडताळणी केलेली प्रोफाइल</span>
+    </div>
+  `).join("");
+}
+
+db.auth.onAuthStateChange(async(event,session)=>{
+  if(event==="SIGNED_IN"&&session){
+    currentUser=session.user;
+    await loadProfile();
+  }
+  if(event==="SIGNED_OUT"){
+    currentUser=null;
+    currentRole=null;
+    document.getElementById("profile").classList.add("hidden");
+  }
+});
+
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session){
+    currentUser=data.session.user;
+    await loadProfile();
+  }
+})();
+</script>
+</body>
+</html>
