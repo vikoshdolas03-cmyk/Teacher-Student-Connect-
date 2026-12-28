@@ -1,1 +1,474 @@
 
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Teacher Student Connect | Maharashtra</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --bg:#06101f;--panel:rgba(17,39,62,.78);--gold:#f3c66b;
+ --cyan:#65dce0;--text:#f1f6ff;--muted:#aabbd0;
+ --line:rgba(255,255,255,.13)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--text);font-family:system-ui,"Noto Sans Devanagari",sans-serif;
+ background:radial-gradient(ellipse at 50% -10%,#245b78 0,transparent 42%),
+ radial-gradient(ellipse at 0% 55%,#104958 0,transparent 32%),
+ radial-gradient(ellipse at 100% 70%,#39305b 0,transparent 30%),
+ linear-gradient(145deg,#030914,#091b30 55%,#080e20);
+ background-attachment:fixed;min-height:100vh
+}
+header{
+ position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;
+ align-items:center;gap:18px;padding:16px max(5%,calc((100% - 1160px)/2));
+ background:#030b16dc;backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line)
+}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+ width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+ color:#14243a;font-size:23px;font-weight:950;
+ background:linear-gradient(145deg,#fff2c9,#d7a943 60%,#89601e);
+ box-shadow:0 0 0 5px #f3c66b16,0 12px 30px #d9a73c55;
+ transform:rotate(-5deg)
+}
+.brand strong{display:block;font-size:14px;letter-spacing:1.4px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+nav a{color:#e6f1ff;text-decoration:none;font-size:13px;padding:10px 12px;border-radius:10px}
+nav a:hover{background:#ffffff12}
+button,.btn{
+ border:0;border-radius:13px;padding:13px 19px;font-weight:800;
+ cursor:pointer;text-decoration:none;display:inline-block;
+ background:linear-gradient(135deg,#ffe5a1,#e8b94e);
+ color:#14243a;box-shadow:0 9px 25px #0004;transition:.25s
+}
+button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 15px 32px #0006}
+button.secondary,.btn.secondary{
+ color:var(--text);background:#ffffff0d;border:1px solid var(--line)
+}
+#languageToggle{
+ background:linear-gradient(135deg,#75e2e4,#baf3e9);
+ color:#092235;padding:10px 15px;white-space:nowrap
+}
+main{max-width:1160px;margin:auto;padding:48px 24px 85px}
+.hero{
+ min-height:440px;display:grid;grid-template-columns:1.2fr .8fr;
+ gap:55px;align-items:center;padding:35px 0 65px
+}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.08;letter-spacing:-2px;margin:18px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 35px #65dce044}
+.hero p{color:var(--muted);font-size:17px;line-height:1.9;max-width:590px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}
+.hero-card{
+ padding:30px;border-radius:28px;
+ background:linear-gradient(145deg,#234c69d9,#0b1c32ed);
+ border:1px solid #a0e8f044;
+ box-shadow:20px 28px 70px #0008,inset 0 1px #ffffff25;
+ transform:perspective(1100px) rotateY(-8deg) rotateX(3deg)
+}
+.hero-card h3{margin:0 0 20px;font-size:21px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stat{
+ padding:20px 15px;border-radius:17px;
+ background:linear-gradient(145deg,#ffffff17,#ffffff06);
+ border:1px solid #ffffff20;box-shadow:0 12px 28px #0003;
+ transition:.25s
+}
+.stat:hover{transform:translateY(-5px)}
+.stat b{display:block;font-size:27px;color:var(--gold)}
+.stat small{color:var(--muted);font-size:12px}
+.section{margin-top:58px;scroll-margin-top:95px}
+.section-title{font-size:clamp(26px,3vw,35px);margin:0 0 9px}
+.sub{color:var(--muted);line-height:1.8;margin:0 0 22px;max-width:760px}
+.panel{
+ margin-top:20px;padding:clamp(20px,3vw,35px);border-radius:25px;
+ background:linear-gradient(145deg,rgba(23,49,75,.88),rgba(7,22,40,.94));
+ border:1px solid #a0dff02b;
+ box-shadow:0 25px 70px #0005,inset 0 1px #ffffff18;
+ backdrop-filter:blur(18px)
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{margin-bottom:19px}
+label{display:block;font-size:13px;color:#dce9f8;margin-bottom:8px}
+input,select,textarea{
+ width:100%;padding:14px 15px;border-radius:13px;
+ border:1px solid #ffffff24;background:#061426;color:var(--text);
+ font:inherit;outline:none
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--cyan);box-shadow:0 0 0 3px #65dce022
+}
+select option{background:#10233a}
+textarea{min-height:100px;resize:vertical}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:#ffffff0d;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.tab.active{background:linear-gradient(135deg,#ffe5a1,#e8b94e);color:#14243a}
+.hidden{display:none!important}
+.notice{
+ padding:14px 16px;border-radius:13px;background:#ffffff0a;
+ border:1px solid var(--line);color:var(--muted);font-size:13px;
+ line-height:1.7;margin:15px 0
+}
+.status{display:none;padding:14px 17px;border-radius:13px;margin:20px 0}
+.status.ok{display:block;background:#123c35;border:1px solid #287b68;color:#c7ffec}
+.status.err{display:block;background:#421f2b;border:1px solid #9b4558;color:#ffd8df}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13px;line-height:1.6;margin:18px 0}
+.check input{width:auto;margin-top:4px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.result{
+ padding:21px;border-radius:18px;background:linear-gradient(145deg,#ffffff13,#ffffff05);
+ border:1px solid var(--line);box-shadow:0 14px 35px #0003;transition:.25s
+}
+.result:hover{transform:translateY(-5px)}
+.result h3{color:var(--gold);margin:0 0 12px}
+.result p{font-size:13px;line-height:1.7;color:#d7e5f3;margin:6px 0}
+.pill{display:inline-block;padding:6px 11px;border-radius:30px;background:#65dce01c;color:var(--cyan);font-size:11px;margin-top:9px}
+footer{text-align:center;border-top:1px solid var(--line);padding:32px 20px;color:var(--muted);font-size:13px;background:#020a15aa}
+@media(max-width:780px){
+ header{position:relative;align-items:flex-start;flex-direction:column;padding:15px 18px}
+ nav{width:100%;gap:3px}nav a{font-size:12px;padding:9px}
+ main{padding:27px 17px 60px}
+ .hero{grid-template-columns:1fr;gap:28px;padding:25px 0 38px;min-height:auto}
+ .hero-card{transform:none}
+ .grid2,.results{grid-template-columns:1fr}
+ .section{margin-top:42px}
+ h1{font-size:43px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">T</div>
+  <div>
+   <strong>TEACHER STUDENT CONNECT</strong>
+   <small>MAHARASHTRA • LEARNING NETWORK</small>
+  </div>
+ </div>
+ <nav>
+  <a href="#search" data-mr="शिक्षक शोधा" data-en="Find Teachers">शिक्षक शोधा</a>
+  <a href="#account" data-mr="नोंदणी / लॉगिन" data-en="Register / Login">नोंदणी / लॉगिन</a>
+  <a href="#profile" data-mr="प्रोफाइल" data-en="Profile">प्रोफाइल</a>
+  <button id="languageToggle" type="button" onclick="toggleLanguage()">English</button>
+ </nav>
+</header>
+
+<main>
+ <section class="hero">
+  <div>
+   <div class="eyebrow">ONE MAHARASHTRA • ONE LEARNING NETWORK</div>
+   <h1>
+    <span data-mr="शिक्षक आणि विद्यार्थी" data-en="Teachers and Students">शिक्षक आणि विद्यार्थी</span><br>
+    <span data-mr="एका व्यासपीठावर." data-en="One Platform.">एका व्यासपीठावर.</span>
+   </h1>
+   <p data-mr="महाराष्ट्रातील शिक्षक, ट्यूटर आणि विद्यार्थ्यांना जोडणारे व्यासपीठ. नोंदणी, प्रोफाइल तयार करणे आणि शिक्षक शोधणे मोफत."
+      data-en="A platform connecting teachers, tutors and students across Maharashtra. Registration, profile creation and teacher search are free.">
+    महाराष्ट्रातील शिक्षक, ट्यूटर आणि विद्यार्थ्यांना जोडणारे व्यासपीठ. नोंदणी, प्रोफाइल तयार करणे आणि शिक्षक शोधणे मोफत.
+   </p>
+   <div class="actions">
+    <a class="btn" href="#account" data-mr="मोफत नोंदणी करा" data-en="Register Free">मोफत नोंदणी करा</a>
+    <a class="btn secondary" href="#search" data-mr="शिक्षक शोधा" data-en="Find Teachers">शिक्षक शोधा</a>
+   </div>
+  </div>
+  <div class="hero-card">
+   <h3 data-mr="शिक्षणासाठी एकत्र येऊया" data-en="Together for Learning">शिक्षणासाठी एकत्र येऊया</h3>
+   <div class="stat-grid">
+    <div class="stat"><b>36</b><small data-mr="महाराष्ट्रातील जिल्हे" data-en="Districts of Maharashtra">महाराष्ट्रातील जिल्हे</small></div>
+    <div class="stat"><b>FREE</b><small data-mr="नोंदणी आणि प्रोफाइल" data-en="Registration & Profiles">नोंदणी आणि प्रोफाइल</small></div>
+    <div class="stat"><b>Online</b><small data-mr="ऑनलाइन शिक्षण" data-en="Online Learning">ऑनलाइन शिक्षण</small></div>
+    <div class="stat"><b>Local</b><small data-mr="जवळचे शिक्षक" data-en="Local Teachers">जवळचे शिक्षक</small></div>
+   </div>
+  </div>
+ </section>
+
+ <div id="status" class="status"></div>
+
+ <section id="account" class="section">
+  <h2 class="section-title" data-mr="तुमचे खाते" data-en="Your Account">तुमचे खाते</h2>
+  <p class="sub" data-mr="शिक्षक किंवा विद्यार्थी म्हणून मोफत खाते तयार करा अथवा आधीच्या खात्यात लॉगिन करा."
+   data-en="Create a free teacher or student account, or log in to your existing account.">
+   शिक्षक किंवा विद्यार्थी म्हणून मोफत खाते तयार करा अथवा आधीच्या खात्यात लॉगिन करा.
+  </p>
+  <div class="panel">
+   <div class="tabs">
+    <button type="button" class="tab active" id="registerTab" onclick="showAuth('register')" data-mr="नवीन नोंदणी" data-en="Register">नवीन नोंदणी</button>
+    <button type="button" class="tab" id="loginTab" onclick="showAuth('login')" data-mr="लॉगिन" data-en="Login">लॉगिन</button>
+   </div>
+   <div id="registerBox">
+    <div class="grid2">
+     <div class="field"><label data-mr="नोंदणी प्रकार" data-en="Account Type">नोंदणी प्रकार</label>
+      <select id="regRole"><option value="teacher" data-mr="शिक्षक" data-en="Teacher">शिक्षक</option><option value="student" data-mr="विद्यार्थी" data-en="Student">विद्यार्थी</option></select></div>
+     <div class="field"><label data-mr="पूर्ण नाव" data-en="Full Name">पूर्ण नाव</label><input id="regName" autocomplete="name" placeholder="तुमचे पूर्ण नाव"></div>
+     <div class="field"><label data-mr="ईमेल" data-en="Email">ईमेल</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+     <div class="field"><label data-mr="मोबाइल क्रमांक" data-en="Mobile Number">मोबाइल क्रमांक</label><input id="regMobile" type="tel" maxlength="15" placeholder="Mobile Number"></div>
+     <div class="field"><label data-mr="जिल्हा" data-en="District">जिल्हा</label><input id="regDistrict" placeholder="उदा. Nashik"></div>
+     <div class="field"><label data-mr="तालुका" data-en="Taluka">तालुका</label><input id="regTaluka" placeholder="उदा. Dindori"></div>
+     <div class="field"><label data-mr="पासवर्ड (किमान 8 अक्षरे)" data-en="Password (minimum 8 characters)">पासवर्ड (किमान 8 अक्षरे)</label><input id="regPassword" type="password" autocomplete="new-password" minlength="8"></div>
+    </div>
+    <button type="button" onclick="registerUser()" data-mr="मोफत खाते तयार करा" data-en="Create Free Account">मोफत खाते तयार करा</button>
+    <div class="notice" data-mr="ईमेल पुष्टीकरण सुरू असल्यास Supabase कडून आलेल्या ईमेलमधील लिंक उघडल्यानंतर लॉगिन करा."
+     data-en="If email confirmation is enabled, open the link sent by Supabase before logging in.">
+     ईमेल पुष्टीकरण सुरू असल्यास Supabase कडून आलेल्या ईमेलमधील लिंक उघडल्यानंतर लॉगिन करा.
+    </div>
+   </div>
+   <div id="loginBox" class="hidden">
+    <div class="grid2">
+     <div class="field"><label data-mr="ईमेल" data-en="Email">ईमेल</label><input id="loginEmail" type="email" autocomplete="email"></div>
+     <div class="field"><label data-mr="पासवर्ड" data-en="Password">पासवर्ड</label><input id="loginPassword" type="password" autocomplete="current-password"></div>
+    </div>
+    <button type="button" onclick="loginUser()" data-mr="लॉगिन करा" data-en="Log In">लॉगिन करा</button>
+   </div>
+   <div id="accountBox" class="notice hidden"></div>
+   <button type="button" class="secondary hidden" id="logoutBtn" onclick="logoutUser()" data-mr="लॉगआउट" data-en="Logout">लॉगआउट</button>
+  </div>
+ </section>
+
+ <section id="profile" class="section hidden">
+  <h2 class="section-title" data-mr="तुमची प्रोफाइल" data-en="Your Profile">तुमची प्रोफाइल</h2>
+  <p class="sub" data-mr="लॉगिन केल्यानंतर संबंधित प्रोफाइल भरा. बदल सेव्ह करण्यासाठी खालील बटण वापरा."
+   data-en="Complete your profile after logging in. Use the button below to save your changes.">
+   लॉगिन केल्यानंतर संबंधित प्रोफाइल भरा. बदल सेव्ह करण्यासाठी खालील बटण वापरा.
+  </p>
+  <div class="panel">
+   <div id="teacherForm" class="hidden">
+    <h3 data-mr="शिक्षक प्रोफाइल" data-en="Teacher Profile">शिक्षक प्रोफाइल</h3>
+    <div class="grid2">
+     <div class="field"><label data-mr="शिक्षक प्रकार" data-en="Teacher Category">शिक्षक प्रकार</label>
+      <select id="tCategory"><option>School Teacher</option><option>College Faculty</option><option>Private Tutor</option><option>Coaching / Competitive Exam</option><option>Online Tutor</option><option>Skill Trainer</option><option>Other</option></select></div>
+     <div class="field"><label data-mr="शैक्षणिक पात्रता" data-en="Qualifications">शैक्षणिक पात्रता</label><input id="tQualification" placeholder="उदा. M.A., B.Ed."></div>
+     <div class="field"><label data-mr="विषय (स्वल्पविरामाने वेगळे करा)" data-en="Subjects (comma separated)">विषय (स्वल्पविरामाने वेगळे करा)</label><input id="tSubjects" placeholder="English, Mathematics"></div>
+     <div class="field"><label data-mr="इयत्ता / स्तर" data-en="Classes / Levels">इयत्ता / स्तर</label><input id="tClasses" placeholder="5th, 10th, 12th, Graduation"></div>
+     <div class="field"><label data-mr="शिक्षणाचे माध्यम" data-en="Medium of Instruction">शिक्षणाचे माध्यम</label>
+      <select id="tMedium"><option value="Marathi">मराठी / Marathi</option><option value="English">इंग्रजी / English</option><option value="Hindi">हिंदी / Hindi</option><option value="Semi-English">सेमी इंग्रजी / Semi-English</option></select></div>
+     <div class="field"><label data-mr="शिक्षण पद्धत" data-en="Teaching Mode">शिक्षण पद्धत</label>
+      <select id="tMode"><option value="Both">ऑनलाइन आणि ऑफलाइन / Both</option><option value="Online">ऑनलाइन / Online</option><option value="Offline">ऑफलाइन / Offline</option></select></div>
+     <div class="field"><label data-mr="अनुभव (वर्षे)" data-en="Experience (years)">अनुभव (वर्षे)</label><input id="tExperience" type="number" min="0" max="60" value="0"></div>
+     <div class="field"><label data-mr="पिनकोड" data-en="PIN Code">पिनकोड</label><input id="tPincode" inputmode="numeric" maxlength="6" placeholder="6 digit PIN"></div>
+     <div class="field"><label data-mr="उपलब्धता" data-en="Availability">उपलब्धता</label><input id="tAvailability" placeholder="Evenings / Weekend"></div>
+    </div>
+    <div class="field"><label data-mr="स्वतःविषयी / अध्यापनाची माहिती" data-en="About You / Teaching Details">स्वतःविषयी / अध्यापनाची माहिती</label><textarea id="tBio"></textarea></div>
+    <button type="button" onclick="saveTeacher()" data-mr="शिक्षक प्रोफाइल सेव्ह करा" data-en="Save Teacher Profile">शिक्षक प्रोफाइल सेव्ह करा</button>
+    <div class="notice" data-mr="शिक्षकांची पात्रता प्रशासकीय पडताळणी होईपर्यंत Verified म्हणून दाखवली जाणार नाही."
+     data-en="Teacher qualifications will not be marked Verified until reviewed by an administrator.">
+     शिक्षकांची पात्रता प्रशासकीय पडताळणी होईपर्यंत Verified म्हणून दाखवली जाणार नाही.
+    </div>
+   </div>
+
+   <div id="studentForm" class="hidden">
+    <h3 data-mr="विद्यार्थी प्रोफाइल" data-en="Student Profile">विद्यार्थी प्रोफाइल</h3>
+    <div class="grid2">
+     <div class="field"><label data-mr="वयोगट" data-en="Age Group">वयोगट</label>
+      <select id="sAgeGroup"><option value="minor">18 वर्षांखालील / Under 18</option><option value="adult">18 वर्षे किंवा अधिक / 18 or older</option></select></div>
+     <div class="field"><label data-mr="इयत्ता / शिक्षणाचा स्तर" data-en="Class / Education Level">इयत्ता / शिक्षणाचा स्तर</label><input id="sClass"></div>
+     <div class="field"><label data-mr="आवश्यक विषय (स्वल्पविरामाने वेगळे करा)" data-en="Required Subjects (comma separated)">आवश्यक विषय</label><input id="sSubjects" placeholder="Maths, English"></div>
+     <div class="field"><label data-mr="माध्यम" data-en="Medium">माध्यम</label>
+      <select id="sMedium"><option value="Marathi">मराठी / Marathi</option><option value="English">इंग्रजी / English</option><option value="Hindi">हिंदी / Hindi</option><option value="Semi-English">सेमी इंग्रजी / Semi-English</option></select></div>
+     <div class="field"><label data-mr="शिक्षण पद्धत" data-en="Learning Mode">शिक्षण पद्धत</label>
+      <select id="sMode"><option value="Both">ऑनलाइन / ऑफलाइन दोन्ही / Both</option><option value="Online">ऑनलाइन / Online</option><option value="Offline">ऑफलाइन / Offline</option></select></div>
+     <div class="field"><label data-mr="पालक / संरक्षकाचे नाव (अल्पवयीनांसाठी)" data-en="Parent / Guardian Name (for minors)">पालक / संरक्षकाचे नाव</label><input id="sGuardian"></div>
+     <div class="field"><label data-mr="पालकांचा मोबाइल (अल्पवयीनांसाठी)" data-en="Parent Mobile (for minors)">पालकांचा मोबाइल</label><input id="sGuardianMobile" type="tel"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="sConsent"><span data-mr="मी पालक / संरक्षक आहे किंवा पालकांची संमती प्राप्त केली आहे. अल्पवयीन विद्यार्थ्यांसाठी ही संमती आवश्यक आहे."
+     data-en="I am the parent/guardian or have obtained parental consent. Consent is required for minors.">मी पालक / संरक्षक आहे किंवा पालकांची संमती प्राप्त केली आहे. अल्पवयीन विद्यार्थ्यांसाठी ही संमती आवश्यक आहे.</span></label>
+    <button type="button" onclick="saveStudent()" data-mr="विद्यार्थी प्रोफाइल सेव्ह करा" data-en="Save Student Profile">विद्यार्थी प्रोफाइल सेव्ह करा</button>
+    <div class="notice" data-mr="अल्पवयीन विद्यार्थ्यांचे संपर्क तपशील सार्वजनिक शिक्षक शोधात दाखवले जाणार नाहीत."
+     data-en="Contact details of minor students will not appear in public teacher search.">
+     अल्पवयीन विद्यार्थ्यांचे संपर्क तपशील सार्वजनिक शिक्षक शोधात दाखवले जाणार नाहीत.
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="search" class="section">
+  <h2 class="section-title" data-mr="शिक्षक शोधा" data-en="Find Teachers">शिक्षक शोधा</h2>
+  <p class="sub" data-mr="विषय, जिल्हा आणि माध्यमानुसार उपलब्ध शिक्षक शोधा. शोध आणि प्रोफाइल पाहणे मोफत आहे."
+   data-en="Find available teachers by subject, district and medium. Search and profile viewing are free.">
+   विषय, जिल्हा आणि माध्यमानुसार उपलब्ध शिक्षक शोधा. शोध आणि प्रोफाइल पाहणे मोफत आहे.
+  </p>
+  <div class="panel">
+   <div class="grid2">
+    <div class="field"><label data-mr="विषय (आवश्यक)" data-en="Subject (required)">विषय (आवश्यक)</label><input id="searchSubject" placeholder="उदा. English"></div>
+    <div class="field"><label data-mr="जिल्हा (ऐच्छिक)" data-en="District (optional)">जिल्हा (ऐच्छिक)</label><input id="searchDistrict" placeholder="उदा. Nashik"></div>
+    <div class="field"><label data-mr="माध्यम (ऐच्छिक)" data-en="Medium (optional)">माध्यम (ऐच्छिक)</label>
+     <select id="searchMedium"><option value="" data-mr="सर्व माध्यमे" data-en="All Mediums">सर्व माध्यमे</option><option value="Marathi">मराठी / Marathi</option><option value="English">इंग्रजी / English</option><option value="Hindi">हिंदी / Hindi</option><option value="Semi-English">सेमी इंग्रजी / Semi-English</option></select></div>
+   </div>
+   <button type="button" onclick="searchTeachers()" data-mr="शिक्षक शोधा" data-en="Search Teachers">शिक्षक शोधा</button>
+   <div id="searchResults"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <strong>TEACHER STUDENT CONNECT</strong>
+ <p data-mr="महाराष्ट्रातील शिक्षण क्षेत्राला जोडणारे व्यासपीठ."
+ data-en="Connecting Maharashtra's education community.">महाराष्ट्रातील शिक्षण क्षेत्राला जोडणारे व्यासपीठ.</p>
+ <span data-mr="नोंदणी मोफत • प्रोफाइल मोफत • शिक्षकांची माहिती पडताळणीच्या अधीन"
+ data-en="Free registration • Free profiles • Teacher information subject to verification">
+ नोंदणी मोफत • प्रोफाइल मोफत • शिक्षकांची माहिती पडताळणीच्या अधीन
+ </span>
+</footer>
+
+<script>
+const SUPABASE_URL="https://kguzdzypidntnpmzqmwc.supabase.co";
+const SUPABASE_KEY="sb_publishable_W9xfrXkAKunTWhkJl9A1eQ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,currentRole=null,language="mr";
+
+function toggleLanguage(){
+ language=language==="mr"?"en":"mr";
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-mr][data-en]").forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+ document.getElementById("languageToggle").textContent=language==="mr"?"English":"मराठी";
+ document.querySelectorAll("[placeholder]").forEach(el=>{
+  if(!el.dataset.mrPlaceholder)el.dataset.mrPlaceholder=el.placeholder;
+  const map={
+   "तुमचे पूर्ण नाव":"Your full name","उदा. Nashik":"e.g. Nashik",
+   "उदा. Dindori":"e.g. Dindori","मोबाइल क्रमांक":"Mobile number",
+   "उदा. M.A., B.Ed.":"e.g. M.A., B.Ed.","English, Mathematics":"English, Mathematics",
+   "5th, 10th, 12th, Graduation":"5th, 10th, 12th, Graduation",
+   "6 digit PIN":"6 digit PIN","Evenings / Weekend":"Evenings / Weekend",
+   "Maths, English":"Maths, English","उदा. English":"e.g. English"
+  };
+  el.placeholder=language==="en"?(map[el.dataset.mrPlaceholder]||el.dataset.mrPlaceholder):el.dataset.mrPlaceholder;
+ });
+}
+function val(id){return document.getElementById(id).value.trim()}
+function arr(id){return val(id).split(",").map(x=>x.trim()).filter(Boolean)}
+function msg(mr,en,type="ok"){
+ const box=document.getElementById("status");
+ box.textContent=language==="mr"?mr:en;
+ box.className="status "+type;
+ box.style.display="block";
+ box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function showAuth(mode){
+ const reg=mode==="register";
+ document.getElementById("registerBox").classList.toggle("hidden",!reg);
+ document.getElementById("loginBox").classList.toggle("hidden",reg);
+ document.getElementById("registerTab").classList.toggle("active",reg);
+ document.getElementById("loginTab").classList.toggle("active",!reg);
+}
+async function registerUser(){
+ const role=val("regRole"),name=val("regName"),email=val("regEmail");
+ const password=val("regPassword"),mobile=val("regMobile");
+ const district=val("regDistrict"),taluka=val("regTaluka");
+ if(!name||!email||!password||!district){msg("नाव, ईमेल, पासवर्ड आणि जिल्हा भरणे आवश्यक आहे.","Name, email, password and district are required.","err");return}
+ if(password.length<8){msg("पासवर्ड किमान 8 अक्षरांचा असावा.","Password must be at least 8 characters.","err");return}
+ const {data,error}=await db.auth.signUp({
+  email,password,options:{data:{role,full_name:name,mobile,district,taluka}}
+ });
+ if(error){msg("नोंदणी अयशस्वी: "+error.message,"Registration failed: "+error.message,"err");return}
+ if(data.session){currentUser=data.user;await loadProfile();msg("नोंदणी यशस्वी. तुमचे खाते तयार झाले.","Registration successful. Your account has been created.")}
+ else{msg("नोंदणी विनंती यशस्वी. ईमेल पुष्टीकरण लिंक तपासा; त्यानंतर लॉगिन करा.","Registration request successful. Check your email confirmation link, then log in.")}
+}
+async function loginUser(){
+ const email=val("loginEmail"),password=val("loginPassword");
+ if(!email||!password){msg("ईमेल आणि पासवर्ड भरा.","Enter your email and password.","err");return}
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg("लॉगिन अयशस्वी: "+error.message,"Login failed: "+error.message,"err");return}
+ currentUser=data.user;await loadProfile();msg("लॉगिन यशस्वी.","Login successful.")
+}
+async function logoutUser(){
+ const {error}=await db.auth.signOut();
+ if(error){msg("लॉगआउट त्रुटी: "+error.message,"Logout error: "+error.message,"err");return}
+ currentUser=null;currentRole=null;
+ document.getElementById("profile").classList.add("hidden");
+ document.getElementById("accountBox").classList.add("hidden");
+ document.getElementById("logoutBtn").classList.add("hidden");
+ msg("तुम्ही लॉगआउट झाला आहात.","You have logged out.")
+}
+async function loadProfile(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("profiles").select("id,role,full_name,district,taluka").eq("id",currentUser.id).single();
+ if(error){msg("प्रोफाइल माहिती मिळाली नाही: "+error.message,"Could not load profile: "+error.message,"err");return}
+ currentRole=data.role;
+ document.getElementById("profile").classList.remove("hidden");
+ document.getElementById("accountBox").classList.remove("hidden");
+ document.getElementById("accountBox").textContent=
+  (language==="mr"?"लॉगिन: ":"Logged in: ")+data.full_name+
+  " | "+(language==="mr"?"भूमिका: ":"Role: ")+data.role+
+  " | "+(language==="mr"?"जिल्हा: ":"District: ")+(data.district||"-");
+ document.getElementById("logoutBtn").classList.remove("hidden");
+ document.getElementById("teacherForm").classList.toggle("hidden",data.role!=="teacher");
+ document.getElementById("studentForm").classList.toggle("hidden",data.role!=="student");
+}
+async function saveTeacher(){
+ if(!currentUser||currentRole!=="teacher"){msg("शिक्षक म्हणून लॉगिन करा.","Please log in as a teacher.","err");return}
+ const qualification=val("tQualification"),subjects=arr("tSubjects"),classes=arr("tClasses");
+ if(!qualification||!subjects.length||!classes.length){msg("पात्रता, विषय आणि इयत्ता भरणे आवश्यक आहे.","Qualifications, subjects and classes are required.","err");return}
+ const record={
+  user_id:currentUser.id,category:val("tCategory"),qualification,
+  subjects,class_levels:classes,medium:[val("tMedium")],
+  teaching_modes:val("tMode")==="Both"?["Online","Offline"]:[val("tMode")],
+  experience_years:Number(val("tExperience")||0),
+  pincode:val("tPincode")||null,availability:val("tAvailability")||null,bio:val("tBio")||null
+ };
+ const {error}=await db.from("teacher_profiles").upsert(record,{onConflict:"user_id"});
+ if(error){msg("शिक्षक प्रोफाइल सेव्ह करताना त्रुटी: "+error.message,"Error saving teacher profile: "+error.message,"err");return}
+ msg("शिक्षक प्रोफाइल सेव्ह झाले. प्रशासकीय पडताळणीनंतरच Verified म्हणून दाखवले जाईल.","Teacher profile saved. It will only be marked Verified after administrative review.")
+}
+async function saveStudent(){
+ if(!currentUser||currentRole!=="student"){msg("विद्यार्थी म्हणून लॉगिन करा.","Please log in as a student.","err");return}
+ const classLevel=val("sClass"),subjects=arr("sSubjects");
+ if(!classLevel||!subjects.length){msg("इयत्ता आणि विषय भरणे आवश्यक आहे.","Class and subjects are required.","err");return}
+ const isMinor=val("sAgeGroup")==="minor";
+ const guardianName=val("sGuardian")||null,guardianMobile=val("sGuardianMobile")||null;
+ const consent=document.getElementById("sConsent").checked;
+ if(isMinor&&(!guardianName||!guardianMobile||!consent)){msg("अल्पवयीन विद्यार्थ्यांसाठी पालकांचे नाव, मोबाइल आणि संमती आवश्यक आहे.","For minors, guardian name, mobile and consent are required.","err");return}
+ const record={
+  user_id:currentUser.id,parent_guardian_name:guardianName,
+  parent_guardian_mobile:guardianMobile,is_minor:isMinor,
+  class_level:classLevel,subjects,medium:val("sMedium"),
+  preferred_mode:val("sMode"),consent_confirmed:consent
+ };
+ const {error}=await db.from("student_profiles").upsert(record,{onConflict:"user_id"});
+ if(error){msg("विद्यार्थी प्रोफाइल सेव्ह करताना त्रुटी: "+error.message,"Error saving student profile: "+error.message,"err");return}
+ msg("विद्यार्थी प्रोफाइल सेव्ह झाले.","Student profile saved.")
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function searchTeachers(){
+ const subject=val("searchSubject"),district=val("searchDistrict"),medium=val("searchMedium");
+ const output=document.getElementById("searchResults");
+ if(!subject){msg("शोधण्यासाठी विषय लिहा.","Enter a subject to search.","err");return}
+ output.innerHTML='<div class="notice">'+(language==="mr"?"शिक्षक शोधत आहोत...":"Searching for teachers...")+'</div>';
+ let query=db.from("teacher_directory").select("*").contains("subjects",[subject]);
+ if(district)query=query.ilike("district","%"+district+"%");
+ if(medium)query=query.contains("medium",[medium]);
+ const {data,error}=await query.limit(30);
+ if(error){output.innerHTML='<div class="notice">'+(language==="mr"?"शोध पूर्ण झाला नाही: ":"Search failed: ")+esc(error.message)+'</div>';return}
+ if(!data||data.length===0){output.innerHTML='<div class="notice">'+(language==="mr"?"या निकषांनुसार शिक्षक उपलब्ध नाहीत. विषयाचे स्पेलिंग किंवा शोध निकष तपासा.":"No teachers found for these filters. Check the subject spelling or search filters.")+'</div>';return}
+ output.innerHTML='<div class="results">'+data.map(t=>`
+ <article class="result">
+  <h3>${esc(t.full_name||"Teacher")}</h3>
+  <p><b>${language==="mr"?"जिल्हा":"District"}:</b> ${esc(t.district||"-")}</p>
+  <p><b>${language==="mr"?"तालुका":"Taluka"}:</b> ${esc(t.taluka||"-")}</p>
+  <p><b>${language==="mr"?"पात्रता":"Qualification"}:</b> ${esc(t.qualification||"-")}</p>
+  <p><b>${language==="mr"?"विषय":"Subjects"}:</b> ${esc(Array.isArray(t.subjects)?t.subjects.join(", "):"-")}</p>
+  <p><b>${language==="mr"?"इयत्ता":"Classes"}:</b> ${esc(Array.isArray(t.class_levels)?t.class_levels.join(", "):"-")}</p>
+  <p><b>${language==="mr"?"अनुभव":"Experience"}:</b> ${esc(t.experience_years??"-")} ${language==="mr"?"वर्षे":"years"}</p>
+  <p><b>${language==="mr"?"शिक्षण पद्धत":"Teaching Mode"}:</b> ${esc(Array.isArray(t.teaching_modes)?t.teaching_modes.join(", "):"-")}</p>
+  <span class="pill">${language==="mr"?"शिक्षक निर्देशिकेतील प्रोफाइल":"Teacher directory profile"}</span>
+ </article>`).join("")+'</div>';
+}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_IN"&&session){currentUser=session.user;setTimeout(()=>loadProfile(),0)}
+ if(event==="SIGNED_OUT"){currentUser=null;currentRole=null}
+});
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session){currentUser=data.session.user;await loadProfile()}
+})();
+</script>
+</body>
+</html>
+
